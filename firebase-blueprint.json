@@ -1,0 +1,115 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile with language learning statistics and progress",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "avatar": { "type": "string" },
+        "bio": { "type": "string" },
+        "nativeLanguage": { "type": "string" },
+        "dailyGoalXP": { "type": "number" },
+        "xp": { "type": "number" },
+        "dailyXP": { "type": "number" },
+        "streak": { "type": "number" },
+        "hearts": { "type": "number" },
+        "gems": { "type": "number" },
+        "userLevel": { "type": "string", "enum": ["Beginner", "Intermediate", "Advanced"] },
+        "levelProgress": { "type": "number" },
+        "selectedLanguageCode": { "type": "string" },
+        "uiLanguage": { "type": "string" },
+        "joinedDate": { "type": "string" },
+        "lastActive": { "type": "string" }
+      },
+      "required": ["id", "email", "name"]
+    },
+    "VocabularyItem": {
+      "title": "VocabularyItem",
+      "description": "Saved word or phrase for flashcards and learning",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "word": { "type": "string" },
+        "nativeWord": { "type": "string" },
+        "meaning": { "type": "string" },
+        "ipa": { "type": "string" },
+        "romanization": { "type": "string" },
+        "language": { "type": "string" },
+        "languageCode": { "type": "string" },
+        "dateAdded": { "type": "string" },
+        "masteryLevel": { "type": "number" }
+      },
+      "required": ["id", "word", "meaning", "languageCode"]
+    },
+    "TranslationItem": {
+      "title": "TranslationItem",
+      "description": "Saved translation history entry",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "sourceText": { "type": "string" },
+        "translatedText": { "type": "string" },
+        "sourceLang": { "type": "string" },
+        "targetLang": { "type": "string" },
+        "timestamp": { "type": "string" },
+        "isFavorite": { "type": "boolean" }
+      },
+      "required": ["id", "sourceText", "translatedText", "targetLang"]
+    },
+    "DonationRecord": {
+      "title": "DonationRecord",
+      "description": "Payment and patron record for platform sustainability",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "donorName": { "type": "string" },
+        "amount": { "type": "number" },
+        "currency": { "type": "string", "enum": ["INR", "USD"] },
+        "method": { "type": "string" },
+        "date": { "type": "string" },
+        "status": { "type": "string" },
+        "isRecurring": { "type": "boolean" }
+      },
+      "required": ["id", "amount", "currency", "status"]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Public learner leaderboard summary",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "xp": { "type": "number" },
+        "avatar": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["userId", "name", "xp"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile with language learning stats"
+    },
+    "/users/{userId}/vocabulary/{vocabId}": {
+      "schema": "VocabularyItem",
+      "description": "User's personal saved vocabulary items"
+    },
+    "/users/{userId}/translations/{translationId}": {
+      "schema": "TranslationItem",
+      "description": "User's translation history entries"
+    },
+    "/users/{userId}/donations/{donationId}": {
+      "schema": "DonationRecord",
+      "description": "User's donation and supporter records"
+    },
+    "/leaderboard/{userId}": {
+      "schema": "LeaderboardEntry",
+      "description": "Public leaderboard rankings"
+    }
+  }
+}

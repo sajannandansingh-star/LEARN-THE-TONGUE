@@ -1,0 +1,10 @@
+{
+  "name": "LEARN THE TONGUE",
+  "description": "A creative AI language platform. Master global & Indian languages with real-time feedback, roleplay scenarios, and fluency analytics.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

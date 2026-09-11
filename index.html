@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#090d16" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="application-name" content="Learn The Tongue" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/pwa-192x192.png" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <title>LEARN THE TONGUE</title>
+    <meta name="description" content="A creative AI language platform. Master global & Indian languages with real-time feedback, roleplay scenarios, and fluency analytics." />
+    <meta property="og:title" content="LEARN THE TONGUE" />
+    <meta property="og:description" content="A creative AI language platform. Master global & Indian languages with real-time feedback, roleplay scenarios, and fluency analytics." />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Syne:wght@600;700;800&display=swap');
+      
+      :root {
+        --font-display: 'Syne', sans-serif;
+        --font-body: 'Plus Jakarta Sans', sans-serif;
+      }
+
+      body {
+        font-family: var(--font-body);
+        background-color: #090d16;
+        color: #f1f5f9;
+        letter-spacing: -0.01em;
+      }
+      
+      h1, h2, h3, h4, h5, h6, .font-display {
+        font-family: var(--font-display);
+        letter-spacing: -0.025em;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 90px;
+      }
+      
+      /* Subtle Precision Scrollbar */
+      ::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #090d16; 
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #1e293b;
+        border-radius: 9999px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #334155;
+      }
+      
+      .scrollbar-hide::-webkit-scrollbar {
+          display: none;
+      }
+      .scrollbar-hide {
+          -ms-overflow-style: none;
+          scrollbar-width: none;
+      }
+
+      /* Refined Structural Surfaces */
+      .glass-nav {
+        background: rgba(9, 13, 22, 0.85);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+      }
+      
+      .glass-card {
+        background: #0f172a;
+        border: 1px solid rgba(148, 163, 184, 0.12);
+        box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.4);
+        transition: border-color 0.2s ease, transform 0.2s ease;
+      }
+      
+      .glass-card:hover {
+        border-color: rgba(148, 163, 184, 0.24);
+        transform: translateY(-2px);
+      }
+
+      /* Subtle Grid Background with Controlled Contrast */
+      .bg-grid-white {
+        background-image: linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+                          linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+        background-size: 48px 48px;
+        mask-image: radial-gradient(ellipse 70% 50% at 50% 0%, #000 65%, transparent 100%);
+      }
+      
+      .bg-spotlight {
+        background: radial-gradient(circle at 50% -10%, rgba(99, 102, 241, 0.14) 0%, transparent 60%),
+                    radial-gradient(circle at 85% 20%, rgba(20, 184, 166, 0.08) 0%, transparent 50%);
+      }
+
+      /* Animations */
+      @keyframes text-shimmer {
+        0% { background-position: -200% center; }
+        100% { background-position: 200% center; }
+      }
+      .animate-text-shimmer {
+        background-size: 200% auto;
+        animation: text-shimmer 4s linear infinite;
+      }
+
+      @keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-15px); }
+      }
+      .animate-float {
+        animation: float 8s ease-in-out infinite;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.555.0",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-[#090d16] text-slate-100 min-h-screen selection:bg-indigo-500/25 selection:text-indigo-200 overflow-x-hidden antialiased">
+    <div class="fixed inset-0 bg-grid-white pointer-events-none z-0"></div>
+    <div class="fixed inset-0 bg-spotlight pointer-events-none z-0"></div>
+    <div id="root" class="relative z-10"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
